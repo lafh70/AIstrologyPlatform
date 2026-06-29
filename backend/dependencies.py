@@ -85,6 +85,13 @@ async def get_current_user(
     if settings.ENVIRONMENT == "development" and token == _DEV_TOKEN:
         return _get_or_create_dev_user(db)
 
+    # Clerk not configured yet
+    if not settings.CLERK_SECRET_KEY:
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="Authentication not configured. Set CLERK_SECRET_KEY to enable login.",
+        )
+
     try:
         from jose import jwt, JWTError
 

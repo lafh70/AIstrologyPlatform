@@ -34,11 +34,9 @@ class Settings(BaseSettings):
     # Redis
     REDIS_URL: str = "redis://localhost:6379"
 
-    # Authentication - Clerk
-    CLERK_SECRET_KEY: str
-    CLERK_PUBLISHABLE_KEY: str
-    # JWKS endpoint: https://<your-clerk-domain>/.well-known/jwks.json
-    # Found in Clerk Dashboard → API Keys → Advanced → Clerk Frontend API URL
+    # Authentication - Clerk (optional for initial deploy; auth endpoints return 503 when not set)
+    CLERK_SECRET_KEY: str = ""
+    CLERK_PUBLISHABLE_KEY: str = ""
     CLERK_JWKS_URL: Optional[str] = None
 
     # AI Providers
