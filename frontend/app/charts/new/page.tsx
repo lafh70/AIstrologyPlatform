@@ -1,7 +1,11 @@
 "use client";
 
-import { useAuth } from "@clerk/nextjs";
 import { useRouter } from "next/navigation";
+
+// Clerk stub — replace with: import { useAuth } from "@clerk/nextjs"; when Clerk is configured
+function useAuth() {
+  return { getToken: async () => null as string | null };
+}
 import { useState } from "react";
 import Link from "next/link";
 import { chartsApi, type ChartCreate } from "@/lib/api";
