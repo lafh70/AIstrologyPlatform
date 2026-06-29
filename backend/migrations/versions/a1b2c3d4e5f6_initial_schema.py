@@ -72,7 +72,7 @@ def upgrade() -> None:
         sa.Column("birth_timezone", sa.String(50), nullable=True),
         sa.Column(
             "subscription_tier",
-            sa.Enum("free", "pro", "pro_plus", "professional", name="subscriptiontierenum"),
+            sa.Enum("free", "pro", "pro_plus", "professional", name="subscriptiontierenum", create_type=False),
             nullable=True,
         ),
         sa.Column("trial_ends_at", sa.DateTime(), nullable=True),
@@ -121,7 +121,7 @@ def upgrade() -> None:
             "chart_type",
             sa.Enum(
                 "natal", "transit", "solar_return", "lunar_return", "progression",
-                name="charttypeenum",
+                name="charttypeenum", create_type=False,
             ),
             nullable=True,
         ),
@@ -238,7 +238,7 @@ def upgrade() -> None:
             "status",
             sa.Enum(
                 "scheduled", "completed", "cancelled", "no_show", "rescheduled",
-                name="sessionstatusenum",
+                name="sessionstatusenum", create_type=False,
             ),
             nullable=True,
         ),
@@ -276,7 +276,7 @@ def upgrade() -> None:
             "status",
             sa.Enum(
                 "pending", "succeeded", "failed", "refunded", "disputed",
-                name="paymentstatusenum",
+                name="paymentstatusenum", create_type=False,
             ),
             nullable=False,
         ),
@@ -306,7 +306,7 @@ def upgrade() -> None:
             "action",
             sa.Enum(
                 "create", "update", "delete", "login", "export", "download",
-                name="auditactionenum",
+                name="auditactionenum", create_type=False,
             ),
             nullable=False,
         ),
